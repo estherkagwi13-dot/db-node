@@ -9,12 +9,19 @@ import { fileURLToPath } from 'url'
  * fileURLToPath()=>converts it to a normal path(c:\Users\USER\project\db.js)
  * _filename is the full path of the file
  */
-const _filename=fileURLToPath(import.meta.url)
+const __filename = fileURLToPath(import.meta.url)
+//strip the full path to get the directory
+const __dirname = path.dirname(__filename)
+//path.join combines the directory  with the .json to build a full path to the data file
+const dbfilepath = path.join(__dirname, 'database.json')
 
-const _dirname=path.dirname(_filename)
-
-const dbfilepath=path.join(_dirname, 'database.json')
-
-const database=JSON.parse(fs.readFileSync(dbfilepath,'utf-8'))
-
-export default database
+/**
+ * fs.readFileSync=>read the file and return its contents ,
+ * utf-8=>decode the contents to text **omition fetches contents as raw bytes**
+ * sync=>node to read everything before moving on
+ * JSON.parse=>converts the text into  real javascript object or array(structured formart) i.e
+ * let text='{"name":"Anna',"age":20}' after parse it is received as ***object***
+ */
+const database = JSON.parse(fs.readFileSync(dbfilepath, 'utf-8'))
+//how to share thing contents with the other files
+export default database //import database from './database.js'=>how to refrence this file
