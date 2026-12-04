@@ -21,7 +21,7 @@ export const getProduct=(req,res)=>{
 export const getProductByCategory=(req,res)=>{
     const category=req.params.category
     const productByCategory=products.filter((p)=>p.category===category)
-    if(!productByCategory){
+    if(productByCategory.length===0){
         return  res.status(404).json({error:'No product in this category!'})
     }
     return res.json(productByCategory)
@@ -29,8 +29,8 @@ export const getProductByCategory=(req,res)=>{
 //add product
 export const addProduct=(req,res)=>{
     const{product_name,description,price,category,seller_id,stock}=req.body
-    if(!product_name||!description||!price||!category||!seller_id||!stock){
-        return res.status(404).json({error:'All fileld are required forr new product registration!'})
+    if(!product_name||!description||!price||!category||!seller_id){
+        return res.status(404).json({error:'All fields are required for new product registration!'})
     }
     const newProduct={
         id:nextId++,
@@ -47,10 +47,39 @@ export const addProduct=(req,res)=>{
         products
     })
 }
-
-
-
-
 //update product
+export const updateProduct=(req,res)=>{
+    const id=req.params.id
+    const{newProduct_name,newDescription,newPrice,newCategory,newSeller_id,newStock}=req.body
+    const product=products.find((product)=>product.id===Number(id))
+    if(!product){
+        return res.status(404).json({error:'Product not found!'})
+    }
+    if(newProduct_name){
+        product.product_name=newProduct_name
+    }if(newDescription){
+        product.description=newDescription
+    }if(newPrice){
+        product.price=newPrice
+    }if(newCategory){
+        product.category=newCategory
+    }if(newSeller_id){
+        product.seller_id=newSeller_id
+    }if(newStock){
+        product.stock=newStock
+    }return res.json(products)
 
+}
 //delete product
+export const deleteProduct=(req,res)=>{
+    const productId=req.params.id
+    const productIndex=products.findIndex((product)=>product.id===Number(productId))
+    if(productIndex===-1){
+        return res.status(404).json({error:'Product does not exist!!'})
+    }
+    const deletedProduct=products.splice(productIndex,1)
+    return res.json({
+        message:'Product Deleted Successfully!',
+        product: deletedProduct[0]
+    })
+}
