@@ -3,14 +3,14 @@
 import express from 'express'
 import chalk from 'chalk'
 //update routes 
-//import userRoute from './Routes/userRoute.js'
+import userRoute from './Routes/userRoute.js'
 
 const app=express()  
 
 app.use(express.json())//middleware
 
 //update
-//app.use('/user',userRoute)
+app.use('/user',userRoute)
 
 
 //endpoints
