@@ -9,19 +9,19 @@ import categoryRoutes from './Routes/categoryRoutes.js'
 import orderRoutes from './Routes/orderRoutes.js'
 
 
-const app=express()  
+const app = express()
 
 app.use(express.json())//middleware
 
 //update
-app.use('/user',userRoute)
-app.use('/product',productRoutes)
-app.use('/category',categoryRoutes)
-app.use('/order',orderRoutes)
+app.use('/user', userRoute)
+app.use('/product', productRoutes)
+app.use('/category', categoryRoutes)
+app.use('/order', orderRoutes)
 
 //endpoints
-app.get('/health',(req,res)=>{
-    res.json({status: 'ok'})
+app.get('/health', (req, res) => {
+    res.json({ status: 'ok' })
 })
 /* testing the server
 app.get('/all',(req, res)=>{
@@ -29,6 +29,6 @@ app.get('/all',(req, res)=>{
 })
 */
 //create a server
-app.listen(3003,()=>{
+app.listen(3003, () => {
     console.log(chalk.magenta('server is running on http://localhost:3003'))
 })    
