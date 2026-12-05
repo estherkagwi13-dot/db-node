@@ -22,7 +22,7 @@ export const addCategory = (req, res) => {
         return res.status(404).json({ error: 'Enter category name!' })
     }
     const newCategory = {
-        id=nextId++
+        id:nextId++,
         category_name
     }
     categories.push(newCategory)
