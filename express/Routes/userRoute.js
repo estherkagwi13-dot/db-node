@@ -1,5 +1,5 @@
 import express from 'express'
-import {getAllUsers,getUserProfile,getUserByRole,addUser,updateUser,deleteUser} from '../controller/userController.js'
+import {getAllUsers,getUserProfile,getUserByRole,addUser,updateUser,deleteUser} from '../Controller/userController.js'
 const route=express.Router()
 
 //endpoints
