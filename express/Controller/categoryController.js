@@ -1,6 +1,6 @@
 import database from '../Db/database.js'
 const categories = database.categories
-let nextId = Math.max(...categories.map((u) => c.id)) + 1
+let nextId = Math.max(...categories.map((u) => u.id)) + 1
 
 //get all categories
 export const getAllCategories = (req, res) => {
@@ -18,8 +18,9 @@ export const getCategory = (req, res) => {
 }
 //add new category
 export const addCategory = (req, res) => {
+    const {category_name}=req.body
     if (!category_name) {
-        return res.status(404).json({ error: 'Enter category name!' })
+        return res.status(400).json({ error: 'Enter category name!' })
     }
     const newCategory = {
         id:nextId++,
@@ -48,13 +49,13 @@ export const updateCategory = (req, res) => {
 //delete a category
 export const deleteCategory = (req, res) => {
     const categoryId = req.params.id
-    const categoryIndex = categories.find((category) => category.id === Number(categoryId))
+    const categoryIndex = categories.findIndex((category) => category.id === Number(categoryId))
     if (categoryIndex === -1) {
         return res.status(404).json({ error: 'Category not found' })
     }
-    const deleteCategory = categories.splice(categoryIndex, 1)
+    const deletedCategory = categories.splice(categoryIndex, 1)
     return res.json({
         message: 'Category Deleted Successfully!',
-        category: deleteCategory[0]
+        category: deletedCategory[0]
     })
 }

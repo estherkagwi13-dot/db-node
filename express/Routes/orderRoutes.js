@@ -8,6 +8,6 @@ route.get('/:id', getOrder)
 route.get('/amount/:total_amount', filterByAmount)
 route.post('/add-order', addOrder)
 route.put('/update/:id', updateOrder)
-route.delete('/delete?:id', deleteOrder)
+route.delete('/delete/:id', deleteOrder)
 
 export default route

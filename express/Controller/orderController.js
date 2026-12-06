@@ -1,4 +1,4 @@
-import database from "../Db/database";
+import database from "../Db/database.js";
 const orders = database.orders
 let nextId = Math.max(...orders.map((o) => o.id)) + 1
 

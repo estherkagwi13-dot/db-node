@@ -29,8 +29,8 @@ export const getProductByCategory = (req, res) => {
 //add product
 export const addProduct = (req, res) => {
     const { product_name, description, price, category, seller_id, stock } = req.body
-    if (!product_name || !description || !price || !category || !seller_id) {
-        return res.status(404).json({ error: 'All fields are required for new product registration!' })
+    if (!product_name || !description || !price || !category || !seller_id || stock === undefined) {
+        return res.status(400).json({ error: 'All fields are required for new product registration!' })
     }
     const newProduct = {
         id: nextId++,
@@ -65,7 +65,7 @@ export const updateProduct = (req, res) => {
         product.category = newCategory
     } if (newSeller_id) {
         product.seller_id = newSeller_id
-    } if (newStock) {
+    } if (newStock !== undefined) {
         product.stock = newStock
     } return res.json(products)
 
