@@ -1,5 +1,8 @@
 import database from "../Db/database.js";
 const orders = database.orders
+const users=database.users
+const orderItems=database.order_items
+const products=database.products
 let nextId = Math.max(...orders.map((o) => o.id)) + 1
 
 //get all orders
@@ -13,12 +16,13 @@ export const getOrder = (req, res) => {
     if (!order) {
         return res.status(404).json({ error: 'Order not found!' })
     }
-    return res.json(order)
+    const customer=users.find((u)=>u.id===order.user_id)
+    return res.json({...order,customer})
 }
 //filter by amount//match the json db on naming the amount part//
 export const filterByAmount = (req, res) => {
-    const amount = req.params.amount
-    const orderByAmount = orders.filter((o) => o.amount === amount)
+    const total_amount = req.params.total_amount
+    const orderByAmount = orders.filter((o) => o.total_amount === Number(total_amount))
     if (orderByAmount.length === 0) {
         return res.status(404).json({ error: 'No Order with that amount' })
     }
@@ -28,7 +32,7 @@ export const filterByAmount = (req, res) => {
 export const addOrder = (req, res) => {
     const { user_id, total_amount, status, created_at } = req.body
     if (!user_id || !total_amount || !status || !created_at) {
-        return res.status(404).json({ error: 'All field are required to add an order!' })
+        return res.status(400).json({ error: 'All field are required to add an order!' })
     }
     const newOrder = {
         id: nextId++,
@@ -52,16 +56,16 @@ export const updateOrder = (req, res) => {
         return res.status(404).json({ error: 'Order not found' })
     }
     if (newUser_id) {
-        o.user_id = newUser_id
+        order.user_id = newUser_id
     }
     if (newTotal_amount) {
-        o.total_amount = newTotal_amount
+        order.total_amount = newTotal_amount
     }
     if (newStatus) {
-        o.status = newStatus
+        order.status = newStatus
     }
     if (newCreated_at) {
-        o.created_at = newCreated_at
+        order.created_at = newCreated_at
     }
     return res.json(orders)
 }
@@ -72,10 +76,10 @@ export const deleteOrder = (req, res) => {
     if (orderIndex === -1) {
         return res.status(404).json({ error: 'Order does not exist!!' })
     }
-    const deleteOrder = orders.splice(orderIndex, 1)
+    const deletedOrder = orders.splice(orderIndex, 1)
 
     return res.json({
         message: 'Order deleted successfully!',
-        order: deleteOrder[0]
+        order: deletedOrder[0]
     })
 }

@@ -4,9 +4,9 @@ import express from 'express'
 import chalk from 'chalk'
 //update routes 
 import userRoute from './Routes/userRoute.js'
-//import productRoutes from './Routes/productRoutes.js'
-//import categoryRoutes from './Routes/categoryRoutes.js'
-//import orderRoutes from './Routes/orderRoutes.js'
+import productRoutes from './Routes/productRoutes.js'
+import categoryRoutes from './Routes/categoryRoutes.js'
+import orderRoutes from './Routes/orderRoutes.js'
 
 
 const app = express()
@@ -15,9 +15,9 @@ app.use(express.json())//middleware
 
 //update
 app.use('/user', userRoute)  
-//app.use('/product', productRoutes)
-//app.use('/category', categoryRoutes)  
-//app.use('/order', orderRoutes)
+app.use('/product', productRoutes)
+app.use('/category', categoryRoutes)  
+app.use('/order', orderRoutes)
 
 //endpoints
 app.get('/health', (req, res) => {
