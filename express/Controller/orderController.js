@@ -17,7 +17,8 @@ export const getOrder = (req, res) => {
         return res.status(404).json({ error: 'Order not found!' })
     }
     const customer=users.find((u)=>u.id===order.user_id)
-    return res.json({...order,customer})
+    const items=orderItems.filter((item)=>item.order_id)
+    return res.json({...order,customer,items})
 }
 //filter by amount//match the json db on naming the amount part//
 export const filterByAmount = (req, res) => {

@@ -15,3 +15,5 @@ let nextId= Math.max(...payments.map((p)=>p.id))+1
 //add payment
 
 //delete payment
+
+
