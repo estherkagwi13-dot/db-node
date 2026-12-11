@@ -20,7 +20,7 @@ export const getOrder = (req, res) => {
     const items=orderItems.filter((item)=>item.order_id)
     return res.json({...order,customer,items})
 }
-//filter by amount//match the json db on naming the amount part//
+//filter by amount/ 
 export const filterByAmount = (req, res) => {
     const total_amount = req.params.total_amount
     const orderByAmount = orders.filter((o) => o.total_amount === Number(total_amount))
